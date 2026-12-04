@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Management System — Visual Manual Book</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f0fdf4;
+      --card: #ffffff;
+      --sidebar: #f8faf8;
+      --foreground: #142214;
+      --muted-foreground: #526352;
+      --primary: #1a4a1a;
+      --primary-foreground: #ffffff;
+      --border: #d7e5d7;
+      --card-border: #e5efe5;
+      --success: #1b5e20;
+      --warning: #d97706;
+      --error: #c62828;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .book-page { display: block !important; page-break-after: always; border: none !important; box-shadow: none !important; }
+      body { background: #ffffff !important; color: #111111 !important; }
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: 290px;
+      border-radius: 26px;
+      border: 6px solid #1f2937;
+      background: #f0fdf4;
+      color: #1a1a1a;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .phone-notch {
+      height: 14px;
+      background: #1f2937;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .phone-speaker {
+      width: 48px;
+      height: 4px;
+      border-radius: 999px;
+      background: #4b5563;
+    }
+    .app-hdr {
+      background: #1a4a1a;
+      color: #ffffff;
+      padding: 10px 12px;
+    }
+    .app-gold {
+      color: #FFD700;
+    }
+    .app-btn-green {
+      background: #1a4a1a;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Book Bar -->
+    <header class="no-print sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shadow-sm">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="tocToggleBtn" type="button" class="md:hidden px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold shrink-0">
+          ☰ Chapters
+        </button>
+        <div class="min-w-0">
+          <div class="text-sm font-bold truncate">📖 School Management — Manual Book</div>
+          <div id="headerChapterSubtitle" class="text-xs text-[var(--muted-foreground)] truncate">Chapter 1 of 10 • Cover &amp; Architecture</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="modeToggleBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold">
+          All Pages
+        </button>
+        <button id="printBtn" type="button" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">
+          🖨 Print / PDF
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Book Shell -->
+    <div class="flex-1 flex relative max-w-6xl w-full mx-auto">
+
+      <!-- Table of Contents Sidebar -->
+      <aside id="tocSidebar" class="no-print hidden md:block w-64 shrink-0 border-r border-[var(--border)] bg-[var(--sidebar)] p-4">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Table of Contents</span>
+          <button id="tocCloseBtn" type="button" class="md:hidden text-xs px-2 py-1 rounded border border-[var(--border)]">✕</button>
+        </div>
+        <nav id="tocList" class="space-y-1"></nav>
+      </aside>
+
+      <!-- Mobile TOC Backdrop -->
+      <div id="tocBackdrop" class="no-print hidden fixed inset-0 z-20 bg-black/40 md:hidden"></div>
+
+      <!-- Book Page Content Area -->
+      <main class="flex-1 min-w-0 p-3 sm:p-6 space-y-6">
+
+        <!-- PAGE 1: COVER & ARCHITECTURE -->
+        <section class="book-page bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="Cover & Architecture" data-page="1">
+          <div class="border-b border-[var(--card-border)] pb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="space-y-1.5">
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">OFFICIAL USER MANUAL • EDITION 1.0</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">School Management System</h1>
+              <p class="text-sm text-[var(--muted-foreground)]">Govt. High School Pindi Bawray, District Hafizabad</p>
+              <p class="text-sm font-semibold text-[var(--primary)]" dir="rtl">گورنمنٹ ہائی سکول پنڈی باوِرے، ضلع حافظ آباد</p>
+            </div>
+            <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-3.5 text-xs space-y-1 shrink-0">
+              <div><span class="text-[var(--muted-foreground)]">App Name:</span> <strong>School Management</strong></div>
+              <div><span class="text-[var(--muted-foreground)]">Package:</span> <span class="font-mono">com.inovatters.schoolmanagement</span></div>
+              <div><span class="text-[var(--muted-foreground)]">Cloud API:</span> <strong>Vercel Serverless</strong></div>
+              <div><span class="text-[var(--muted-foreground)]">Database:</span> <strong>Supabase PostgreSQL</strong></div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h2 class="text-base font-bold">How the System Works Together</h2>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+              This mobile application connects school administrators, class incharges, and subject teachers to one live cloud database. Marks entered without internet are stored safely in a local device queue and synced automatically once connectivity returns.
+            </p>
+          </div>
+
+          <!-- Architecture SVG Diagram -->
+          <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-4 overflow-x-auto">
+            <svg viewBox="0 0 720 200" class="w-full min-w-[540px] h-auto" role="img" aria-label="System Architecture Diagram">
+              <rect x="16" y="34" width="180" height="126" rx="14" fill="var(--card)" stroke="var(--primary)" stroke-width="2" />
+              <text x="106" y="64" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--foreground)">📱 Mobile App</text>
+              <text x="106" y="86" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Admin • Incharge • Teacher</text>
+              <rect x="34" y="102" width="144" height="42" rx="8" fill="var(--background)" stroke="var(--border)" />
+              <text x="106" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--foreground)">AsyncStorage Cache</text>
+              <text x="106" y="136" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">7d JWT + Offline Queue</text>
+
+              <line x1="196" y1="97" x2="262" y2="97" stroke="var(--primary)" stroke-width="2.5" />
+              <polygon points="262,91 274,97 262,103" fill="var(--primary)" />
+              <text x="235" y="84" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">HTTPS</text>
+
+              <rect x="274" y="42" width="176" height="110" rx="14" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
+              <text x="362" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--foreground)">⚡ Vercel Backend</text>
+              <text x="362" y="94" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Express.js REST API</text>
+              <text x="362" y="114" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">bcrypt + JWT Auth</text>
+              <text x="362" y="134" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Upsert &amp; Aggregation</text>
+
+              <line x1="450" y1="97" x2="516" y2="97" stroke="var(--primary)" stroke-width="2.5" />
+              <polygon points="516,91 528,97 516,103" fill="var(--primary)" />
+              <text x="489" y="84" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">SSL PG</text>
+
+              <rect x="528" y="24" width="176" height="148" rx="14" fill="var(--card)" stroke="var(--primary)" stroke-width="2" />
+              <text x="616" y="54" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--foreground)">🗄 Supabase DB</text>
+              <text x="616" y="78" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">users • classes</text>
+              <text x="616" y="98" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">subjects • students</text>
+              <text x="616" y="118" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">teacher_allocations</text>
+              <text x="616" y="138" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">results (unique per test)</text>
+              <text x="616" y="158" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--primary)">6 Core Tables</text>
+            </svg>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-bold mb-1">🛡️ Role-Based Portals</div>
+              <p class="text-[var(--muted-foreground)]">Separate tailored dashboards for Admin, Class Incharge, and Subject Teachers.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-bold mb-1">📡 Offline Resilience</div>
+              <p class="text-[var(--muted-foreground)]">Save marks offline in classrooms and auto-sync when internet reconnects or every 15 minutes.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-bold mb-1">📄 One-Tap PDFs</div>
+              <p class="text-[var(--muted-foreground)]">Generate official individual Report Cards and whole-class Result Sheets ready to share.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 2: LOGIN & ROLES MATRIX -->
+        <section class="book-page bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="Login & User Roles" data-page="2">
+          <div class="border-b border-[var(--card-border)] pb-3 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Chapter 2</span>
+              <h2 class="text-xl font-extrabold">Getting Started, Login &amp; Roles</h2>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)] font-mono">Page 2 / 10</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-5">
+              <div class="phone-frame">
+                <div class="phone-notch"><div class="phone-speaker"></div></div>
+                <div style="background:#1a4a1a; height:58px; display:flex; align-items:center; justify-content:center; color:#FFD700; font-size:12px; font-weight:700;">
+                  🏫 School Campus Banner
+                </div>
+                <div style="background:#ffffff; margin:-14px 12px 14px; border-radius:14px; padding:14px; box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+                  <div style="text-align:center; font-weight:800; color:#1a4a1a; font-size:14px;">School Management System</div>
+                  <div style="text-align:center; color:#6b7280; font-size:12px; margin-bottom:10px;">Sign in to your account</div>
+                  <div style="font-size:12px; font-weight:600; color:#374151; margin-bottom:4px;">👤 Username</div>
+                  <div style="background:#f9fafb; border:1px solid #d1d5db; border-radius:8px; padding:7px 10px; font-size:12px; color:#111827; margin-bottom:8px;">admin</div>
+                  <div style="font-size:12px; font-weight:600; color:#374151; margin-bottom:4px;">🔒 Password</div>
+                  <div style="background:#f9fafb; border:1px solid #d1d5db; border-radius:8px; padding:7px 10px; font-size:12px; color:#111827; margin-bottom:10px;">••••••••</div>
+                  <div class="app-btn-green" style="text-align:center; padding:8px; border-radius:8px; font-size:12px; font-weight:700; letter-spacing:1px;">SIGN IN</div>
+                  <div style="text-align:center; font-size:12px; color:#9ca3af; margin-top:8px; font-style:italic;">Govt. High School Pindi Bawray</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 space-y-4">
+              <div class="space-y-2">
+                <h3 class="text-base font-bold">How to Sign In</h3>
+                <ol class="list-decimal list-inside space-y-1.5 text-sm text-[var(--muted-foreground)]">
+                  <li>Enter your <strong>Username</strong> (case-insensitive; extra spaces are trimmed).</li>
+                  <li>Enter your <strong>Password</strong> and tap <strong>SIGN IN</strong>.</li>
+                  <li>The app checks your role and opens your portal automatically:
+                    <div class="mt-1.5 flex flex-wrap gap-1.5">
+                      <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs font-mono">admin → Admin Portal</span>
+                      <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs font-mono">class_teacher → Incharge Portal</span>
+                      <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs font-mono">teacher → Teacher Portal</span>
+                    </div>
+                  </li>
+                  <li><strong>Auto-Login:</strong> Your JWT session stays active for <strong>7 days</strong> in device storage until you tap <strong>Logout</strong>.</li>
+                </ol>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-xs">
+                <div class="font-bold mb-1">💡 Forgot Password?</div>
+                <p class="text-[var(--muted-foreground)]">Teachers cannot reset their own password inside the Teacher Portal—contact the Admin, who can reset your username or password instantly using the <strong>🔑</strong> button in <em>Manage Teachers</em>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-sm font-bold">Role Permissions Matrix</h3>
+            <div class="overflow-x-auto border border-[var(--card-border)] rounded-xl">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-[var(--background)] border-b border-[var(--card-border)]">
+                  <tr>
+                    <th class="p-2.5 font-bold">Feature / Action</th>
+                    <th class="p-2.5 font-bold text-center">Admin</th>
+                    <th class="p-2.5 font-bold text-center">Class Incharge</th>
+                    <th class="p-2.5 font-bold text-center">Subject Teacher</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--card-border)]">
+                  <tr><td class="p-2.5">Create / Edit / Delete Classes</td><td class="p-2.5 text-center">✅</td><td class="p-2.5 text-center">❌</td><td class="p-2.5 text-center">❌</td></tr>
+                  <tr><td class="p-2.5">Add / Rename Subjects</td><td class="p-2.5 text-center">✅</td><td class="p-2.5 text-center">✅ (Own Class)</td><td class="p-2.5 text-center">❌</td></tr>
+                  <tr><td class="p-2.5">Register Teachers &amp; Assign Subjects</td><td class="p-2.5 text-center">✅</td><td class="p-2.5 text-center">❌</td><td class="p-2.5 text-center">❌</td></tr>
+                  <tr><td class="p-2.5">Enroll / Edit Students</td><td class="p-2.5 text-center">✅ (All)</td><td class="p-2.5 text-center">✅ (Own Class)</td><td class="p-2.5 text-center">👁️ View Only*</td></tr>
+                  <tr><td class="p-2.5">Delete Students / Classes / Subjects</td><td class="p-2.5 text-center">✅</td><td class="p-2.5 text-center">❌</td><td class="p-2.5 text-center">❌</td></tr>
+                  <tr><td class="p-2.5">Enter Marks (Online &amp; Offline)</td><td class="p-2.5 text-center">—</td><td class="p-2.5 text-center">If Assigned</td><td class="p-2.5 text-center">✅ (Assigned)</td></tr>
+                  <tr><td class="p-2.5">Whole Class Result &amp; Report Card PDF</td><td class="p-2.5 text-center">✅ (All)</td><td class="p-2.5 text-center">✅ (Own Class)</td><td class="p-2.5 text-center">Subject PDF*</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">*If a Subject Teacher is also assigned as a Class Incharge, they unlock Manage Students &amp; Whole Class Result for that class.</p>
+          </div>
+        </section>
+
+        <!-- PAGE 3: ADMIN DASHBOARD -->
+        <section class="book-page bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="Admin Dashboard" data-page="3">
+          <div class="border-b border-[var(--card-border)] pb-3 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Chapter 3</span>
+              <h2 class="text-xl font-extrabold">Administrator Dashboard Overview</h2>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)] font-mono">Page 3 / 10</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-5">
+              <div class="phone-frame">
+                <div class="phone-notch"><div class="phone-speaker"></div></div>
+                <div class="app-hdr flex items-center justify-between">
+                  <div>
+                    <div style="font-size:12px; font-weight:700;">Govt. High School</div>
+                    <div class="app-gold" style="font-size:12px; font-weight:600;">Admin Portal • Hafizabad</div>
+                  </div>
+                  <span style="background:#c62828; color:#fff; font-size:12px; padding:3px 8px; border-radius:6px; font-weight:700;">Logout</span>
+                </div>
+                <div style="padding:10px;">
+                  <div style="background:#e8f5e9; border:1px solid #c8e6c9; border-radius:8px; padding:6px; text-align:center; color:#1a4a1a; font-size:12px; font-weight:700; margin-bottom:8px;" dir="rtl">
+                    گورنمنٹ ہائی سکول پنڈی باوِرے
+                  </div>
+                  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px;">
+                    <div style="background:#fff; border-radius:10px; padding:8px 4px; text-align:center; border-bottom:3px solid #2e7d32;">
+                      <div style="font-size:15px; font-weight:800; color:#1a4a1a;">5</div>
+                      <div style="font-size:12px; color:#555;">Classes</div>
+                    </div>
+                    <div style="background:#fff; border-radius:10px; padding:8px 4px; text-align:center; border-bottom:3px solid #00695c;">
+                      <div style="font-size:15px; font-weight:800; color:#1a4a1a;">12</div>
+                      <div style="font-size:12px; color:#555;">Teachers</div>
+                    </div>
+                    <div style="background:#fff; border-radius:10px; padding:8px 4px; text-align:center; border-bottom:3px solid #1b5e20;">
+                      <div style="font-size:15px; font-weight:800; color:#1a4a1a;">180</div>
+                      <div style="font-size:12px; color:#555;">Students</div>
+                    </div>
+                  </div>
+                  <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:6px;">
+                    <div style="background:#fff; border:1px solid #e0e7e1; border-radius:10px; padding:8px; font-size:12px;"><strong>📚 Classes</strong><div style="color:#666;">Academic</div></div>
+                    <div style="background:#fff; border:1px solid #e0e7e1; border-radius:10px; padding:8px; font-size:12px;"><strong>👨‍🏫 Teachers</strong><div style="color:#666;">Faculty</div></div>
+                    <div style="background:#fff; border:1px solid #e0e7e1; border-radius:10px; padding:8px; font-size:12px;"><strong>🎒 Students</strong><div style="color:#666;">Admissions</div></div>
+                    <div style="background:#fff; border:1px solid #e0e7e1; border-radius:10px; padding:8px; font-size:12px;"><strong>📄 Reports</strong><div style="color:#666;">Evaluation</div></div>
+                    <div style="background:#fff; border:1px solid #e0e7e1; border-radius:10px; padding:8px; font-size:12px;"><strong>📊 Results</strong><div style="color:#666;">Analytics</div></div>
+                    <div style="background:#fff; border:1px solid #e0e7e1; border-radius:10px; padding:8px; font-size:12px;"><strong>🔒 Security</strong><div style="color:#666;">Settings</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 space-y-3">
+              <h3 class="text-base font-bold">Six Management Modules</h3>
+              <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold">1. 📚 Classes &amp; Subjects</div>
+                  <p class="text-[var(--muted-foreground)] mt-1">Add classes, assign each class's Incharge teacher, and manage subject lists.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold">2. 👨‍🏫 Teachers</div>
+                  <p class="text-[var(--muted-foreground)] mt-1">Register staff, update profiles, reset credentials (🔑), and allocate subjects.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold">3. 🎒 Students</div>
+                  <p class="text-[var(--muted-foreground)] mt-1">Enroll students, filter by class, search by Roll No/Name, edit or remove records.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold">4. 📄 Report Cards</div>
+                  <p class="text-[var(--muted-foreground)] mt-1">Look up any student's exam marks and generate a formatted PDF transcript.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold">5. 📊 Class Results</div>
+                  <p class="text-[var(--muted-foreground)] mt-1">View aggregated class marks per exam/date, class average %, and export PDF sheets.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold">6. 🔒 Security</div>
+                  <p class="text-[var(--muted-foreground)] mt-1">Change your Admin portal password at any time (minimum 6 characters).</p>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
+                <strong>Live Overview Counters:</strong> The <em>Classes</em>, <em>Teachers</em>, and <em>Students</em> totals refresh automatically every time you return to the Admin Dashboard.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 4: CLASSES & SUBJECTS -->
+        <section class="book-page bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="Classes & Subjects" data-page="4">
+          <div class="border-b border-[var(--card-border)] pb-3 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Chapter 4</span>
+              <h2 class="text-xl font-extrabold">Managing Classes &amp; Subjects</h2>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)] font-mono">Page 4 / 10</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-5">
+              <div class="phone-frame">
+                <div class="phone-notch"><div class="phone-speaker"></div></div>
+                <div class="app-hdr flex items-center justify-between">
+                  <span style="font-size:12px;">‹ Back</span>
+                  <span style="font-size:13px; font-weight:700;">Classes &amp; Subjects</span>
+                  <span style="background:#fff; color:#1a4a1a; font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px;">+ Class</span>
+                </div>
+                <div style="padding:10px;">
+                  <div style="background:#fff; border-radius:10px; padding:10px; border-left:4px solid #1a4a1a; box-shadow:0 2px 6px rgba(0,0,0,0.06); margin-bottom:10px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; margin-bottom:8px;">
+                      <div>
+                        <div style="font-size:14px; font-weight:700;">Class 10</div>
+                        <div style="font-size:12px; color:#666;">Incharge: Ali Ahmed</div>
+                      </div>
+                      <div style="display:flex; gap:4px;">
+                        <span style="background:#e8eaf6; color:#1a4a1a; font-size:12px; font-weight:700; padding:3px 6px; border-radius:5px;">+ Subj</span>
+                        <span style="background:#ede7f6; color:#512da8; font-size:12px; font-weight:700; padding:3px 6px; border-radius:5px;">Edit</span>
+                        <span style="background:#ffebee; color:#c62828; font-size:12px; font-weight:700; padding:3px 6px; border-radius:999px;">✕</span>
+                      </div>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                      <span style="background:#e8eaf6; color:#1a4a1a; font-size:12px; padding:3px 8px; border-radius:12px;">Mathematics ✕</span>
+                      <span style="background:#e8eaf6; color:#1a4a1a; font-size:12px; padding:3px 8px; border-radius:12px;">Physics ✕</span>
+                      <span style="background:#e8eaf6; color:#1a4a1a; font-size:12px; padding:3px 8px; border-radius:12px;">English ✕</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 space-y-4 text-sm">
+              <div>
+                <h3 class="font-bold">Creating &amp; Editing Classes</h3>
+                <ul class="list-disc list-inside text-[var(--muted-foreground)] space-y-1 mt-1">
+                  <li>Tap <strong>+ Class</strong> in the top-right corner, enter a name (e.g., <code>Class 10</code>), and tap <strong>Add Class</strong>.</li>
+                  <li>Tap <strong>Edit</strong> on a class card to rename the class or assign its <strong>Class Incharge / Teacher</strong> from the horizontal list (or select <strong>None</strong>).</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="font-bold">Adding, Renaming &amp; Deleting Subjects</h3>
+                <ul class="list-disc list-inside text-[var(--muted-foreground)] space-y-1 mt-1">
+                  <li>Tap <strong>+ Subject</strong> on a class card to add a subject to that specific class.</li>
+                  <li>Tap any subject chip (e.g., <code>Mathematics</code>) to rename it.</li>
+                  <li>Tap <strong>✕</strong> on a chip (or long-press it) to delete that subject.</li>
+                </ul>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--error)] text-xs">
+                <strong class="text-[var(--error)]">⚠️ Cascade Delete Warning:</strong> Deleting a class permanently deletes all subjects and teacher allocations linked to it. Deleting a subject also removes teacher allocations for that subject.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 5: TEACHERS & ALLOCATION -->
+        <section class="book-page bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="Teachers & Allocation" data-page="5">
+          <div class="border-b border-[var(--card-border)] pb-3 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Chapter 5</span>
+              <h2 class="text-xl font-extrabold">Teachers, Credentials &amp; Batch Subject Allocation</h2>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)] font-mono">Page 5 / 10</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-5">
+              <div class="phone-frame">
+                <div class="phone-notch"><div class="phone-speaker"></div></div>
+                <div class="app-hdr flex items-center justify-between">
+                  <span style="font-size:12px;">‹ Back</span>
+                  <span style="font-size:13px; font-weight:700;">Manage Teachers</span>
+                  <span style="background:#fff; color:#1a4a1a; font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px;">+ Teacher</span>
+                </div>
+                <div style="padding:10px;">
+                  <div style="background:#fff; border-radius:10px; padding:10px; border-left:4px solid #1a4a1a; box-shadow:0 2px 6px rgba(0,0,0,0.06);">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <div>
+                        <div style="font-size:14px; font-weight:700;">Ali Ahmed</div>
+                        <div style="font-size:12px; color:#666;">@ali_ahmed • 03001234567</div>
+                      </div>
+                      <div style="display:flex; gap:4px;">
+                        <span style="background:#e8eaf6; color:#1a4a1a; font-size:12px; font-weight:700; padding:2px 6px; border-radius:5px;">Edit</span>
+                        <span style="background:#fff8e1; border:1px solid #f9a825; font-size:12px; padding:2px 5px; border-radius:5px;">🔑</span>
+                        <span style="background:#ffebee; color:#c62828; font-size:12px; font-weight:700; padding:2px 6px; border-radius:999px;">✕</span>
+                      </div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; margin-bottom:6px;">
+                      <span style="font-size:12px; font-weight:700; color:#555;">Assigned:</span>
+                      <span style="background:#e8eaf6; color:#1a4a1a; font-size:12px; font-weight:700; padding:2px 7px; border-radius:5px;">+ Assign Classes</span>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                      <span style="background:#e8eaf6; color:#1a4a1a; font-size:12px; padding:2px 7px; border-radius:10px;">Class 10: Math ✕</span>
+                      <span style="background:#e8eaf6; color:#1a4a1a; font-size:12px; padding:2px 7px; border-radius:10px;">Class 9: Physics ✕</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 space-y-4 text-sm">
+              <div>
+                <h3 class="font-bold">Registering &amp; Managing Faculty</h3>
+                <ul class="list-disc list-inside text-[var(--muted-foreground)] space-y-1 mt-1">
+                  <li><strong>+ Teacher:</strong> Register a new teacher with Full Name, Username, Password, and optional Phone.</li>
+                  <li><strong>Edit:</strong> Update teacher's Full Name or Phone Number.</li>
+                  <li><strong>🔑 Reset Credentials:</strong> Admin can change a teacher's username or set a new password (min 4 chars) without needing their old password.</li>
+                  <li><strong>✕ Delete:</strong> Removes the teacher and all of their subject allocations.</li>
+                </ul>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-2">
+                <div class="font-bold text-xs uppercase tracking-wider text-[var(--primary)]">3-Step Multi-Class Allocation Flow</div>
+                <div class="grid sm:grid-cols-3 gap-2 text-xs">
+                  <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                    <strong>1. Choose Class</strong>
+                    <p class="text-[var(--muted-foreground)] mt-0.5">Tap a class chip to load its subjects.</p>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                    <strong>2. Stage Subjects</strong>
+                    <p class="text-[var(--muted-foreground)] mt-0.5">Check subjects &amp; tap <em>+ Add Selections</em>; repeat for other classes.</p>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                    <strong>3. Save Batch</strong>
+                    <p class="text-[var(--muted-foreground)] mt-0.5">Review staged chips &amp; tap <em>Save All Allocations</em>.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 6: STUDENTS MANAGEMENT -->
+        <section class="book-page bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="Student Enrollment" data-page="6">
+          <div class="border-b border-[var(--card-border)] pb-3 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Chapter 6</span>
+              <h2 class="text-xl font-extrabold">Student Enrollment &amp; Roster Search</h2>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)] font-mono">Page 6 / 10</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-5">
+              <div class="phone-frame">
+                <div class="phone-notch"><div class="phone-speaker"></div></div>
+                <div class="app-hdr flex items-center justify-between">
+                  <span style="font-size:12px;">‹ Back</span>
+                  <span style="font-size:13px; font-weight:700;">Students</span>
+                  <span style="background:#fff; color:#1a4a1a; font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px;">+ Student</span>
+                </div>
+                <div style="padding:10px;">
+                  <div style="display:flex; gap:5px; margin-bottom:8px;">
+                    <span style="background:#1a4a1a; color:#fff; font-size:12px; padding:2px 10px; border-radius:12px;">All</span>
+                    <span style="background:#fff; border:1px solid #ccc; color:#555; font-size:12px; padding:2px 10px; border-radius:12px;">Class 9</span>
+                    <span style="background:#fff; border:1px solid #ccc; color:#555; font-size:12px; padding:2px 10px; border-radius:12px;">Class 10</span>
+                  </div>
+                  <div style="background:#fff; border:1px solid #d1d5db; border-radius:8px; padding:5px 8px; font-size:12px; color:#6b7280; margin-bottom:8px;">
+                    🔍 Search Roll No, Name, Father...
+                  </div>
+                  <div style="background:#fff; border-radius:8px; padding:8px; display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <span style="background:#1a4a1a; color:#fff; font-weight:700; font-size:12px; width:30px; height:30px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center;">101</span>
+                      <div>
+                        <div style="font-size:13px; font-weight:700;">Hamza Tariq</div>
+                        <div style="font-size:12px; color:#666;">Father: Tariq Mehmood</div>
+                      </div>
+                    </div>
+                    <div style="display:flex; gap:4px;">
+                      <span style="background:#e0f2f1; color:#1a4a1a; font-size:12px; font-weight:700; padding:2px 6px; border-radius:5px;">Edit</span>
+                      <span style="background:#ffebee; color:#c62828; font-size:12px; font-weight:700; padding:2px 6px; border-radius:999px;">✕</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 space-y-4 text-sm">
+              <div>
+                <h3 class="font-bold">Enrolling &amp; Updating Students</h3>
+                <ul class="list-disc list-inside text-[var(--muted-foreground)] space-y-1 mt-1">
+                  <li>Tap <strong>+ Student</strong> and fill in <strong>Roll Number *</strong>, <strong>Student Name *</strong>, <strong>Father Name</strong> (defaults to <code>N/A</code>), <strong>Class *</strong>, and an optional <strong>Subject / Group</strong>.</li>
+                  <li>Use the <strong>Class Filter Chips</strong> (Admin only) and the instant <strong>Live Search Bar</strong> to find students by Roll No, Name, or Father Name.</li>
+                  <li><strong>Edit:</strong> Update any student detail by tapping <strong>Edit</strong> on their row.</li>
+                  <li><strong>Delete (Admin Only):</strong> Tapping <strong>✕</strong> deletes the student and cascades to remove all of their exam results.</li>
+                </ul>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold">🔒 Class Incharge Mode</div>
+                  <p class="text-[var(--muted-foreground)] mt-1">Class is locked to their assigned class; can enroll and edit students, cannot delete.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold">👁️ Subject Teacher Mode</div>
+                  <p class="text-[var(--muted-foreground)] mt-1">Opens in Read-Only mode so teachers can verify roll numbers without editing roster data.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 7: ENTER MARKS & OFFLINE SYNC -->
+        <section class="book-page bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="Enter Marks & Offline Sync" data-page="7">
+          <div class="border-b border-[var(--card-border)] pb-3 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Chapter 7</span>
+              <h2 class="text-xl font-extrabold">Entering Marks &amp; Offline Auto-Sync Engine</h2>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)] font-mono">Page 7 / 10</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-5">
+              <div class="phone-frame">
+                <div class="phone-notch"><div class="phone-speaker"></div></div>
+                <div class="app-hdr flex items-center justify-between">
+                  <span style="font-size:12px;">‹ Back</span>
+                  <div style="text-align:center;">
+                    <div style="font-size:13px; font-weight:700;">Enter Marks</div>
+                    <div class="app-gold" style="font-size:12px;">Class 10 • Math</div>
+                  </div>
+                  <span style="font-size:12px;"><span style="color:#4caf50;">●</span> Online</span>
+                </div>
+                <div style="background:#fff3e0; padding:5px 10px; display:flex; justify-content:space-between; font-size:12px; color:#e65100; border-bottom:1px solid #ffe0b2;">
+                  <span>⏳ 2 offline queued</span>
+                  <span style="color:#1a4a1a; font-weight:700; text-decoration:underline;">Sync Now</span>
+                </div>
+                <div style="padding:10px; font-size:12px;">
+                  <div style="font-weight:700; color:#1a4a1a; margin-bottom:4px;">1. Select Student</div>
+                  <div style="background:#e8f5e9; border:1px solid #a5d6a7; border-radius:8px; padding:6px 8px; display:flex; justify-content:space-between; margin-bottom:8px;">
+                    <span><strong>101</strong> Hamza Tariq</span>
+                    <span style="color:#1a4a1a; font-weight:700;">✓</span>
+                  </div>
+                  <div style="font-weight:700; color:#1a4a1a; margin-bottom:2px;">2. Exam &amp; Date</div>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
+                    <div style="background:#fff; border:1px solid #ddd; border-radius:6px; padding:5px;">Monthly Test</div>
+                    <div style="background:#fff; border:1px solid #81c784; border-radius:6px; padding:5px;">📅 2026-12-05</div>
+                  </div>
+                  <div style="font-weight:700; color:#1a4a1a; margin-bottom:2px;">4. Marks</div>
+                  <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;">
+                    <div style="flex:1; background:#fff; border:1px solid #c8e6c9; border-radius:6px; padding:6px; text-align:center; font-weight:700; font-size:14px;">85</div>
+                    <span>/</span>
+                    <div style="flex:1; background:#fff; border:1px solid #c8e6c9; border-radius:6px; padding:6px; text-align:center; font-weight:700; font-size:14px;">100</div>
+                  </div>
+                  <div style="background:#e8f5e9; border-left:3px solid #2e7d32; padding:5px 7px; border-radius:6px; font-size:12px; color:#1b5e20; margin-bottom:8px;">
+                    📝 #101 Hamza • 85/100 (85.0%)
+                  </div>
+                  <div class="app-btn-green" style="text-align:center; padding:8px; border-radius:8px; font-weight:700;">Submit Marks</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 space-y-4 text-sm">
+              <div>
+                <h3 class="font-bold">Recording Marks &amp; Upsert Rule</h3>
+                <ol class="list-decimal list-inside text-[var(--muted-foreground)] space-y-1 mt-1">
+                  <li>Search and tap the student from the list.</li>
+                  <li>Set <strong>Exam Name</strong> (e.g., <code>Monthly Test</code>) and <strong>Exam Date</strong> (<code>YYYY-MM-DD</code>).</li>
+                  <li>Enter <strong>Marks Obtained</strong> (0 to Total) and <strong>Total Marks</strong> (default <code>100</code>).</li>
+                  <li>Review the live green preview strip and tap <strong>Submit Marks</strong> (then tap <strong>Enter Next</strong> for rapid entry).</li>
+                </ol>
+                <p class="text-xs text-[var(--muted-foreground)] mt-2">
+                  <strong>Smart Upsert:</strong> Re-submitting marks for the same <em>Student + Subject + Exam Date + Exam Name</em> cleanly updates the existing score instead of creating duplicates.
+                </p>
+              </div>
+
+              <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-3 overflow-x-auto">
+                <div class="text-xs font-bold mb-2">📡 Automatic Offline Queue &amp; Sync Flow</div>
+                <svg viewBox="0 0 460 115" class="w-full min-w-[380px] h-auto" role="img" aria-label="Offline Sync Flowchart">
+                  <rect x="8" y="14" width="120" height="44" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="1.8" />
+                  <text x="68" y="34" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--foreground)">Offline / Timeout</text>
+                  <text x="68" y="50" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Save to Queue</text>
+
+                  <line x1="128" y1="36" x2="164" y2="36" stroke="var(--primary)" stroke-width="2" />
+                  <polygon points="164,31 174,36 164,41" fill="var(--primary)" />
+
+                  <rect x="174" y="8" width="142" height="96" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.8" />
+                  <text x="245" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--foreground)">Auto-Sync Triggers</text>
+                  <text x="245" y="48" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">1. App Startup</text>
+                  <text x="245" y="68" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">2. Net Reconnects</text>
+                  <text x="245" y="88" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">3. Every 15 Mins</text>
+
+                  <line x1="316" y1="36" x2="348" y2="36" stroke="var(--success)" stroke-width="2" />
+                  <polygon points="348,31 358,36 348,41" fill="var(--success)" />
+
+                  <rect x="358" y="14" width="94" height="44" rx="8" fill="var(--card)" stroke="var(--success)" stroke-width="1.8" />
+                  <text x="405" y="34" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--foreground)">Supabase</text>
+                  <text x="405" y="50" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Synced ✓</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 8: REPORT CARDS & GRADING -->
+        <section class="book-page bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="Report Cards & Grading" data-page="8">
+          <div class="border-b border-[var(--card-border)] pb-3 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Chapter 8</span>
+              <h2 class="text-xl font-extrabold">Student Report Cards &amp; Interactive Grading Scale</h2>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)] font-mono">Page 8 / 10</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-6 bg-[#ffffff] text-[#1f2937] border-2 border-[#1a4a1a] rounded-xl p-4 shadow-sm space-y-3">
+              <div style="text-align:center; border-bottom:2px solid #1a4a1a; padding-bottom:8px;">
+                <div style="font-size:15px; font-weight:800; color:#1a4a1a;">Govt. High School Pindi Bawray</div>
+                <div style="font-size:12px; color:#555;">Official Student Progress Report (PDF Preview)</div>
+                <div style="display:inline-block; background:#e8f5e9; border:1.5px solid #1a4a1a; border-radius:6px; padding:4px 12px; margin-top:6px;">
+                  <div style="font-size:12px; font-weight:800; color:#1a4a1a;">MONTHLY TEST</div>
+                  <div style="font-size:12px; color:#2e7d32;">📅 Exam Date: 2026-12-05</div>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:8px; font-size:12px;">
+                <div><span style="color:#555;">Name:</span> <strong>Hamza Tariq</strong></div>
+                <div><span style="color:#555;">Father:</span> <strong>Tariq Mehmood</strong></div>
+                <div><span style="color:#555;">Class:</span> <strong>Class 10</strong></div>
+                <div><span style="color:#555;">Roll No:</span> <strong>101</strong></div>
+              </div>
+              <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                <thead>
+                  <tr style="background:#1a4a1a; color:#fff;">
+                    <th style="padding:5px; text-align:left;">Subject</th>
+                    <th style="padding:5px; text-align:right;">Marks</th>
+                    <th style="padding:5px; text-align:right;">%</th>
+                    <th style="padding:5px; text-align:right;">Grade</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid #eee;"><td style="padding:5px;">Mathematics</td><td style="padding:5px; text-align:right;">92 / 100</td><td style="padding:5px; text-align:right;">92.0%</td><td style="padding:5px; text-align:right; color:#1b5e20; font-weight:700;">A+</td></tr>
+                  <tr style="border-bottom:1px solid #eee; background:#f9fbf9;"><td style="padding:5px;">Physics</td><td style="padding:5px; text-align:right;">81 / 100</td><td style="padding:5px; text-align:right;">81.0%</td><td style="padding:5px; text-align:right; color:#2e7d32; font-weight:700;">A</td></tr>
+                </tbody>
+              </table>
+              <div style="background:#e8f5e9; border:1px solid #a5d6a7; border-radius:8px; padding:8px; text-align:center;">
+                <div style="font-size:18px; font-weight:800; color:#1a4a1a;">86.5% • Grade: A</div>
+                <div style="font-size:12px; color:#333;">Total Marks: 173 / 200</div>
+              </div>
+            </div>
+
+            <div class="md:col-span-6 space-y-4 text-sm">
+              <div>
+                <h3 class="font-bold">Generating a Student Report Card</h3>
+                <ol class="list-decimal list-inside text-[var(--muted-foreground)] space-y-1 mt-1">
+                  <li>Open <strong>Report Cards</strong> from Admin or Class Incharge Dashboard.</li>
+                  <li>Select <strong>Class</strong>, then tap the <strong>Student</strong>.</li>
+                  <li>If multiple exams exist, choose the <strong>Exam Card</strong> (Exam Name + Date).</li>
+                  <li>Tap <strong>📄 Generate &amp; Share PDF</strong> to save, print, or send via WhatsApp/Email.</li>
+                </ol>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Interactive Grade Scale Tester</span>
+                  <span id="gradeBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)]">85% → A</span>
+                </div>
+                <input id="pctSlider" type="range" min="0" max="100" value="85" class="w-full accent-[var(--primary)]" />
+                <div class="grid grid-cols-7 gap-1 text-center text-xs">
+                  <div class="p-1 rounded bg-[var(--card)] border border-[var(--border)]"><strong>A+</strong><div>≥90</div></div>
+                  <div class="p-1 rounded bg-[var(--card)] border border-[var(--border)]"><strong>A</strong><div>≥80</div></div>
+                  <div class="p-1 rounded bg-[var(--card)] border border-[var(--border)]"><strong>B+</strong><div>≥70</div></div>
+                  <div class="p-1 rounded bg-[var(--card)] border border-[var(--border)]"><strong>B</strong><div>≥60</div></div>
+                  <div class="p-1 rounded bg-[var(--card)] border border-[var(--border)]"><strong>C</strong><div>≥50</div></div>
+                  <div class="p-1 rounded bg-[var(--card)] border border-[var(--border)]"><strong>D</strong><div>≥40</div></div>
+                  <div class="p-1 rounded bg-[var(--card)] border border-[var(--border)]"><strong>F</strong><div>&lt;40</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 9: CLASS & SUBJECT RESULTS -->
+        <section class="book-page bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="Class & Subject Results" data-page="9">
+          <div class="border-b border-[var(--card-border)] pb-3 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Chapter 9</span>
+              <h2 class="text-xl font-extrabold">Whole Class &amp; Subject Evaluation Sheets</h2>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)] font-mono">Page 9 / 10</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-5">
+              <div class="phone-frame">
+                <div class="phone-notch"><div class="phone-speaker"></div></div>
+                <div class="app-hdr flex items-center justify-between">
+                  <span style="font-size:12px;">‹ Back</span>
+                  <span style="font-size:13px; font-weight:700;">Class Performance</span>
+                  <span style="background:#fff; color:#1a4a1a; font-size:12px; font-weight:700; padding:2px 8px; border-radius:6px;">📄 PDF</span>
+                </div>
+                <div style="padding:10px; font-size:12px;">
+                  <div style="background:#fff; border-left:4px solid #1a4a1a; border-radius:8px; padding:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <div>
+                      <div style="font-weight:700; color:#1a4a1a;">Class 10</div>
+                      <div style="color:#666;">Incharge: Ali Ahmed</div>
+                    </div>
+                    <div style="background:#f1f8e9; padding:4px 8px; border-radius:6px; text-align:right;">
+                      <div style="font-size:12px; color:#558b2f;">Avg</div>
+                      <div style="font-weight:800; color:#2e7d32;">74.5%</div>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:6px; margin-bottom:8px;">
+                    <div style="background:#1a4a1a; color:#fff; border-radius:8px; padding:6px 8px; flex:1;">
+                      <div style="font-weight:700;">Monthly Test</div>
+                      <div>📅 2026-12-05</div>
+                    </div>
+                    <div style="background:#fff; border:1px solid #c8e6c9; border-radius:8px; padding:6px 8px; flex:1;">
+                      <div style="font-weight:700;">Mid-Term</div>
+                      <div style="color:#666;">📅 2026-10-15</div>
+                    </div>
+                  </div>
+                  <div style="background:#fff; border-radius:8px; overflow:hidden; border:1px solid #e0e7e1;">
+                    <div style="display:flex; justify-content:space-between; background:#e8f5e9; padding:5px 8px; font-weight:700; color:#1a4a1a;">
+                      <span>Roll / Name</span><span>Marks / %</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; padding:5px 8px; border-bottom:1px solid #eee;">
+                      <span>101 Hamza</span><span style="color:#2e7d32; font-weight:700;">173/200 (86.5%)</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; padding:5px 8px;">
+                      <span>102 Bilal</span><span style="color:#c62828; font-weight:700;">88/200 (44.0%)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 space-y-4 text-sm">
+              <div>
+                <h3 class="font-bold">Two Result Modes</h3>
+                <ul class="list-disc list-inside text-[var(--muted-foreground)] space-y-1.5 mt-1">
+                  <li><strong>Whole Class Overall Result (Admin &amp; Class Incharge):</strong> Aggregates marks across all subjects for each student per exam, showing total obtained, total max, student %, and overall Class Average %.</li>
+                  <li><strong>Subject Teacher View:</strong> Opened via <strong>📊 Subject Result</strong> on a teacher's subject card; displays marks strictly for that single subject and class.</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-xs space-y-1.5">
+                <div class="font-bold">📌 Best Practice for Monthly &amp; Terminal Exams</div>
+                <p class="text-[var(--muted-foreground)]">Results are grouped by exact <strong>Exam Name + Exam Date</strong>. Instruct all subject teachers to enter the exact same Exam Name (e.g., <code>Monthly Test</code>) and Date so every subject combines into one unified Whole Class Sheet and Report Card.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-xs">
+                <strong>Color Coding:</strong> Students scoring <strong>≥ 50%</strong> appear in green; scores <strong>&lt; 50%</strong> appear in red both in the app table and exported PDF.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 10: CLASS INCHARGE, SECURITY & SETUP CHECKLIST -->
+        <section class="book-page bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 shadow-sm space-y-6" data-title="Incharge Portal & Setup Checklist" data-page="10">
+          <div class="border-b border-[var(--card-border)] pb-3 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Chapter 10</span>
+              <h2 class="text-xl font-extrabold">Class Incharge Portal, Security &amp; Setup Checklist</h2>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)] font-mono">Page 10 / 10</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-2">
+              <h3 class="font-bold">★ Class Incharge Portal</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Dedicated <code>class_teacher</code> accounts see a Hero Card with live Students, Subjects, and Class Avg % plus shortcuts for:</p>
+              <ul class="list-disc list-inside text-xs text-[var(--muted-foreground)] space-y-1">
+                <li><strong>Whole Class Performance Sheet</strong> &amp; PDF export</li>
+                <li><strong>Manage Students</strong> (enroll &amp; edit in assigned class)</li>
+                <li><strong>Class Subjects</strong> (view, add &amp; rename subjects)</li>
+                <li><strong>Report Cards</strong> &amp; <strong>Account Password</strong></li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-2">
+              <h3 class="font-bold">🔒 Change Password Rules</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Available to Admin (<em>Security</em>) and Class Teachers (<em>Account Password</em>):</p>
+              <ul class="list-disc list-inside text-xs text-[var(--muted-foreground)] space-y-1">
+                <li>Requires <strong>Current Password</strong> verification</li>
+                <li>New Password must be at least <strong>6 characters</strong></li>
+                <li><strong>Confirm New Password</strong> must match exactly</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold">✅ Interactive School Setup Checklist (Fresh Database)</h3>
+              <span id="checklistProgress" class="text-xs font-mono font-bold text-[var(--primary)]">0 / 8 Done</span>
+            </div>
+            <div id="checklistItems" class="grid sm:grid-cols-2 gap-2 text-xs">
+              <label class="flex items-start gap-2 p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer"><input type="checkbox" class="setup-check mt-0.5 accent-[var(--primary)]" /><span>1. Log in as <strong>Admin</strong> and update default password in <em>Security</em>.</span></label>
+              <label class="flex items-start gap-2 p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer"><input type="checkbox" class="setup-check mt-0.5 accent-[var(--primary)]" /><span>2. Create all classes in <strong>Classes &amp; Subjects → + Class</strong>.</span></label>
+              <label class="flex items-start gap-2 p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer"><input type="checkbox" class="setup-check mt-0.5 accent-[var(--primary)]" /><span>3. Add subjects to each class via <strong>+ Subject</strong>.</span></label>
+              <label class="flex items-start gap-2 p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer"><input type="checkbox" class="setup-check mt-0.5 accent-[var(--primary)]" /><span>4. Register teachers in <strong>Teachers → + Teacher</strong>.</span></label>
+              <label class="flex items-start gap-2 p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer"><input type="checkbox" class="setup-check mt-0.5 accent-[var(--primary)]" /><span>5. Assign each class's <strong>Class Incharge</strong> via <em>Edit Class</em>.</span></label>
+              <label class="flex items-start gap-2 p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer"><input type="checkbox" class="setup-check mt-0.5 accent-[var(--primary)]" /><span>6. Allocate teaching subjects via <strong>+ Assign Classes</strong>.</span></label>
+              <label class="flex items-start gap-2 p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer"><input type="checkbox" class="setup-check mt-0.5 accent-[var(--primary)]" /><span>7. Enroll students with Roll No &amp; Father Name in <strong>Students</strong>.</span></label>
+              <label class="flex items-start gap-2 p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer"><input type="checkbox" class="setup-check mt-0.5 accent-[var(--primary)]" /><span>8. Record test marks &amp; export PDF Report Cards / Class Sheets.</span></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Book Page Turn Controls -->
+        <footer id="bookPager" class="no-print flex items-center justify-between gap-3 pt-2 pb-6">
+          <button id="prevPageBtn" type="button" class="px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-sm font-semibold disabled:opacity-40">
+            ← Previous Page
+          </button>
+          <span id="pageCounter" class="text-xs font-mono text-[var(--muted-foreground)]">Page 1 of 10</span>
+          <button id="nextPageBtn" type="button" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold disabled:opacity-40">
+            Next Page →
+          </button>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const pages = Array.from(document.querySelectorAll('.book-page'));
+      const tocList = document.getElementById('tocList');
+      const tocSidebar = document.getElementById('tocSidebar');
+      const tocBackdrop = document.getElementById('tocBackdrop');
+      const tocToggleBtn = document.getElementById('tocToggleBtn');
+      const tocCloseBtn = document.getElementById('tocCloseBtn');
+      const prevBtn = document.getElementById('prevPageBtn');
+      const nextBtn = document.getElementById('nextPageBtn');
+      const pageCounter = document.getElementById('pageCounter');
+      const headerSubtitle = document.getElementById('headerChapterSubtitle');
+      const modeToggleBtn = document.getElementById('modeToggleBtn');
+      const printBtn = document.getElementById('printBtn');
+      const bookPager = document.getElementById('bookPager');
+
+      let currentPage = 0;
+      let showAll = false;
+
+      pages.forEach((sec, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-2';
+        btn.innerHTML = `<span class="font-mono opacity-70">${String(idx + 1).padStart(2, '0')}</span><span class="truncate">${sec.dataset.title}</span>`;
+        btn.addEventListener('click', () => {
+          showAll = false;
+          modeToggleBtn.textContent = 'All Pages';
+          currentPage = idx;
+          render();
+          closeMobileToc();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        tocList.appendChild(btn);
+      });
+
+      function render() {
+        const tocButtons = Array.from(tocList.children);
+        pages.forEach((sec, idx) => {
+          sec.style.display = (showAll || idx === currentPage) ? 'block' : 'none';
+        });
+
+        tocButtons.forEach((btn, idx) => {
+          if (!showAll && idx === currentPage) {
+            btn.className = 'w-full text-left px-3 py-2 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center gap-2';
+          } else {
+            btn.className = 'w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-[var(--foreground)] hover:bg-[var(--card)] flex items-center gap-2';
+          }
+        });
+
+        if (showAll) {
+          headerSubtitle.textContent = `Complete Book View • All ${pages.length} Chapters`;
+          bookPager.style.display = 'none';
+        } else {
+          headerSubtitle.textContent = `Chapter ${currentPage + 1} of ${pages.length} • ${pages[currentPage].dataset.title}`;
+          pageCounter.textContent = `Page ${currentPage + 1} of ${pages.length}`;
+          bookPager.style.display = 'flex';
+          prevBtn.disabled = currentPage === 0;
+          nextBtn.disabled = currentPage === pages.length - 1;
+        }
+      }
+
+      function openMobileToc() {
+        tocSidebar.classList.remove('hidden');
+        tocSidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'z-30', 'overflow-y-auto');
+        tocBackdrop.classList.remove('hidden');
+      }
+
+      function closeMobileToc() {
+        tocSidebar.classList.add('hidden');
+        tocSidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'z-30', 'overflow-y-auto');
+        tocBackdrop.classList.add('hidden');
+      }
+
+      tocToggleBtn.addEventListener('click', openMobileToc);
+      tocCloseBtn.addEventListener('click', closeMobileToc);
+      tocBackdrop.addEventListener('click', closeMobileToc);
+
+      prevBtn.addEventListener('click', () => {
+        if (currentPage > 0) {
+          currentPage--;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (currentPage < pages.length - 1) {
+          currentPage++;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      modeToggleBtn.addEventListener('click', () => {
+        showAll = !showAll;
+        modeToggleBtn.textContent = showAll ? 'Book Mode' : 'All Pages';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      printBtn.addEventListener('click', () => {
+        showAll = true;
+        modeToggleBtn.textContent = 'Book Mode';
+        render();
+        setTimeout(() => window.print(), 100);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (showAll) return;
+        if (e.key === 'ArrowRight' && currentPage < pages.length - 1) {
+          currentPage++;
+          render();
+        } else if (e.key === 'ArrowLeft' && currentPage > 0) {
+          currentPage--;
+          render();
+        }
+      });
+
+      const pctSlider = document.getElementById('pctSlider');
+      const gradeBadge = document.getElementById('gradeBadge');
+      function updateGrade() {
+        const val = Number(pctSlider.value);
+        let g = 'F';
+        if (val >= 90) g = 'A+';
+        else if (val >= 80) g = 'A';
+        else if (val >= 70) g = 'B+';
+        else if (val >= 60) g = 'B';
+        else if (val >= 50) g = 'C';
+        else if (val >= 40) g = 'D';
+        gradeBadge.textContent = `${val}% → ${g}`;
+      }
+      pctSlider.addEventListener('input', updateGrade);
+
+      const checks = Array.from(document.querySelectorAll('.setup-check'));
+      const checklistProgress = document.getElementById('checklistProgress');
+      function updateChecklist() {
+        const done = checks.filter((c) => c.checked).length;
+        checklistProgress.textContent = `${done} / ${checks.length} Done`;
+      }
+      checks.forEach((c) => c.addEventListener('change', updateChecklist));
+
+      render();
+    })();
+  </script>
+</body>
+</html>
